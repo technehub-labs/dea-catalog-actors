@@ -122,7 +122,7 @@ dashboard-grade:
 | 1 | Role/Actor are not measurable subjects | No direct role/actor-level Baseline/Target/Measurement | `dea-metamodel` #224; precedented by CR-MET-007 (7 → 16) | Filed, upstream |
 | 2 | Measurement, Baseline, PerformanceTarget are unbound (`catalog_repo: null`) | Runtime performance data has no governed home; the metrics catalog holds specs only | `dea-metamodel` #225 — dedicated `dea-catalog-measurements` binding proposal | Filed, upstream |
 | 3 | Skill → Capability contribution is prose (G014), not a typed edge | Cannot trace which skill drove which capability outcome | `dea-metamodel` #226 — extend `dea:contributes-to` sources with `dea:Skill` | Filed, upstream |
-| 4 | Roles and Skills catalogs empty (`status: proposed`) | `fulfills`/`requires` edges cannot instantiate | Entity promotion + first admissions on those repos | Identified |
+| 4 | Roles and Skills catalogs empty (`status: proposed`); metric specs for the flagship performers missing | `fulfills`/`requires`/`has-skill` edges cannot instantiate; the runtime Measurements have no specs to apply | First-admission requests filed: `dea-catalog-roles` #50 (Conformance Reviewer, Enterprise Architect), `dea-catalog-skills` #6 (analysis/reconnaissance, defect reproduction, CR drafting, stewardship), `dea-catalog-metrics` #20 (task-completion-rate, actor-utilization, cost-per-task) | Requested, upstream |
 | 5 | No measurement *pipeline* binding | Metric specs exist; nothing emits governed Measurement records automatically | Runtime/tooling concern on top of gaps 1–2 (dea-cli / observability integration) | Identified |
 
 **Maturity view:** gaps 1–2 are the modeling layer (make direct
