@@ -4,7 +4,7 @@ catalog:
     candidates: 0
     canonical: 9
     entities: 9
-    open_change_requests: 0
+    open_change_requests: 1
     research_files: 0
     retired: 0
   cross_cutting:
@@ -117,7 +117,7 @@ catalog:
     type: Actor
     version: 1.0.0
   id: dea:catalog-actors
-  metamodel_version: ^0.2.1
+  metamodel_version: ^0.3.0
   name: Actors
   owner: TechNeHub Labs
   repository: https://github.com/technehub-labs/dea-catalog-actors.git

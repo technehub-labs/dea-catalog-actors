@@ -1,5 +1,5 @@
 # Metamodel Pointer — Actor
-# Auto-generated from OpenDEAM v0.2.1 (dea-architecture-framework, ADR-0002).
+# Auto-generated from OpenDEAM v0.3.0 (dea-architecture-framework, ADR-0003).
 # Do not edit manually — allocation changes go through the root model
 # (structural: ADR + minor bump; additive: PR + patch bump).
 #
@@ -9,7 +9,7 @@
 # (tools/regenerate_catalog.py). The nested blocks below
 # (metamodel:, catalog:, description:, links:) are the allocation
 # declaration pinned by validate-allocation.yml
-# (dea-architecture-framework@v0.2.1).
+# (dea-architecture-framework@v0.3.0).
 id: dea:catalog-actors
 name: Actors
 abbreviation: AC
@@ -17,11 +17,11 @@ owner: TechNeHub Labs
 license: Apache-2.0
 repository: https://github.com/technehub-labs/dea-catalog-actors
 homepage: https://github.com/technehub-labs/dea-catalog-actors
-metamodel_version: "^0.2.1"
+metamodel_version: "^0.3.0"
 conformance_status: draft
 
 metamodel:
-  version: v0.2.1
+  version: v0.3.0
   entity_id: dea:entity-actor
   class_alias: AC
   layer: L3
