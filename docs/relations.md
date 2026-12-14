@@ -97,6 +97,60 @@ ASCII fallback:
   as the `performed-by` answer to the process records in
   `dea-catalog-business-processes`.
 
+## Performance and metrics (the measurement stack)
+
+OpenDEAM separates measurement **specification** from measurement
+**execution**, and neither is an Actor-repo concern — but Actor
+performance is resolved through the first-order relations above. The
+stack:
+
+```mermaid
+erDiagram
+    METRIC ||--|| MEASUREMENT : "applies-metric (1:1, may pin version)"
+    MEASUREMENT ||--|| SUBJECT : "measures-subject (1:1)"
+    METRIC {
+        string id "dea-catalog-metrics (MTR)"
+        string kind "design-time semantic spec"
+    }
+    MEASUREMENT {
+        string kind "runtime execution / observed result"
+    }
+    SUBJECT {
+        string kind "16 measurable entity types"
+    }
+```
+
+- **`dea:PerformanceMetric`** (`dea-catalog-metrics`, alias `MTR`) — a
+  reusable, design-time semantic specification of what is measurable and
+  the rules for interpreting its value. It is a **dimension entity**
+  (measurement-dimension, ADR-0002 D1): no home layer, referencable from
+  any profile where measurement is in scope.
+- **`dea:Measurement`** (metamodel-only; no catalog) — the runtime
+  execution. Each Measurement `applies-metric` exactly one Metric
+  definition version and `measures-subject` exactly one subject.
+
+**Actor is not a measurable subject** — the `dea:measures-subject` /
+`dea:measured-by` target list (CR-MET-007, 16 entity types) is:
+AIMLModel, ApplicationComponent, AssessmentDimension,
+BusinessCapability, BusinessProcess, BusinessService, Control,
+DataEntity, MaturityModel, OrganizationalUnit, Outcome, Policy, Risk,
+Service, StrategicObjective, ValueStream. Actor, Skill, and Role are
+absent, so actor performance is factored in **indirectly** through the
+first-order relations:
+
+| Performance question | Where the measurement lands | Actor's edge |
+|---|---|---|
+| Is this actor's work performing? | Measurements target the **BusinessProcess** (its `kpis` fields) | `performs` |
+| Is what the actor delivers working? | Measurements target the **BusinessCapability** | `provides` |
+| Is the team performing? | Measurements target the **OrganizationalUnit** (a measurable subject) | Role fulfilled within OU |
+| Is the value stream healthy? | Measurements target the **ValueStream** (e.g. Order-to-Cash cycle time) | party participation (CR-ACT-08) |
+
+Direct actor-level measurement (utilization, task-completion rate for
+an `ai-agent` actor, per-role scorecards) would require extending the
+`dea:measures-subject` subject list with `dea:Actor` (and possibly
+`dea:Role`) — a `dea-metamodel` CR, precedented by CR-MET-007's 7-to-16
+extension. Proposed upstream.
+
 ## Cross-catalog references
 
 Once records begin declaring edges, references use the org-wide id form
@@ -110,6 +164,8 @@ binding):
 - `roles:...` — dea-catalog-roles
 - `orgunits:orgunit-...` — dea-catalog-organizational-units
 - `stakeholders:stakeholder-...` — dea-catalog-stakeholders
+- `dea:metric-...` (legacy family, as in `applies-metric` version pins) —
+  dea-catalog-metrics
 
 ## Model-version note
 
