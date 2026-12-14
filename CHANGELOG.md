@@ -6,6 +6,11 @@ repository is governed by change requests (`change-requests/`).
 
 ## [Unreleased]
 
+### CR-ACT-09: OpenDEAM v0.2.1 → v0.3.0 Pointer Pin (Additive Regeneration, ADR-0003 Alignment)
+
+Closes the pin gap with the roles/skills sibling set documented in `docs/relations.md`. Actor's allocation is stable across v0.2.1 and v0.3.0 (L3 / L3-work-organization / scaffold; verified against both tagged root models, with stability observed through the current v0.9.3), so this is an additive regeneration per the pointer header: `metamodel-pointer.yaml` moves to v0.3.0 with ADR-0003 provenance; `validate-allocation.yml` pins the workflow and `model_ref` to v0.3.0 (roles-catalog shape); `CATALOG.yaml` regenerates with `metamodel_version: ^0.3.0`; the relations doc version note is marked resolved. Carrier: `change-requests/CR-ACT-09-opendeam-v0.3.0-pin.md`.
+
+
 ### docs: measurement stack section in `docs/relations.md`
 
 Extends the Actor relational model with performance and metrics: the OpenDEAM measurement stack (`dea:PerformanceMetric` in `dea-catalog-metrics` — a design-time semantic spec and dimension entity; `dea:Measurement` — the runtime execution; `applies-metric` 1:1, `measures-subject` 1:1), the finding that **Actor is not a measurable subject** in the CR-MET-007 16-type list, and the mapping of actor-performance questions to the indirect paths through the first-order relations (process `kpis` via `performs`, capability metrics via `provides`, OU metrics via Role, value-stream metrics via party participation). Direct actor-level measurement is noted as requiring a `dea-metamodel` CR extending the subject list with `dea:Actor` (precedented by CR-MET-007's 7-to-16 extension); proposed upstream.

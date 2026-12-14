@@ -169,9 +169,9 @@ binding):
 
 ## Model-version note
 
-This repo pins OpenDEAM v0.2.1, in which Actor is allocated to
-L3-work-organization. The Role and Skill entities were ratified later
-(OpenDEAM v0.3.0, ADR-0003) into L3-people-skills-culture; their catalogs
-pin v0.3.0. The edges above are stated per the v0.3.0 relationship
-registry, which is a superset; the Actor-side relations (`performs`,
-`provides`, `has-skill`) are stable across both versions.
+This repo pins OpenDEAM v0.3.0 (CR-ACT-09; previously v0.2.1), matching
+the Role and Skill catalogs' pin (ADR-0003 wave). Actor is allocated to
+L3-work-organization in both versions; the pin change is additive
+(allocation-stable). The edges above are stated per the v0.3.0
+relationship registry, which is a superset of v0.2.1; the Actor-side
+relations (`performs`, `provides`, `has-skill`) are stable across both.
