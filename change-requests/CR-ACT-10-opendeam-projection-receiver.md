@@ -1,7 +1,14 @@
 # CR-ACT-10: OpenDEAM Allocation Projection Receiver
 
-**Status:** Proposed  
-**Scope:** Install the repository-generic OpenDEAM allocation projection receiver in the Actors catalogue.
+| Field | Value |
+|-------|-------|
+| **CR** | CR-ACT-10 |
+| **Title** | OpenDEAM Allocation Projection Receiver |
+| **Status** | Proposed |
+| **Layer** | L3 (Actors Catalog) |
+| **Owner** | Emmanuel A. Otchere |
+| **Date** | 2026-12-14 |
+| **Depends on** | CR-ACT-09 (existing OpenDEAM allocation pointer and validator contract) |
 
 ## 1. Objective
 
