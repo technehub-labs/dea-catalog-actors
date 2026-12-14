@@ -4,7 +4,7 @@
 |-------|-------|
 | **CR** | CR-ACT-07 |
 | **Title** | First Phase-2 Admission (Seed Actor Records, Actor Profile, Early-Exit Drop) |
-| **Status** | Proposed (this PR) |
+| **Status** | Merged (PR #8) |
 | **Layer** | L3 (Actors Catalog) |
 | **Owner** | Emmanuel A. Otchere |
 | **Date** | 2026-10-28 |

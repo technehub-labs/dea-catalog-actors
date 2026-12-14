@@ -1,0 +1,23 @@
+id: actors:actor-market-segment-qzpgu2
+name: Market Segment
+type: Actor
+actor_type: team
+version: 1.0.0
+lifecycle_status: active
+description: >
+  The market treated as a served party in Concept to Launch: the
+  collective of prospective customers whose demand the stream validates. Admitted as a collective party archetype (actor_type team: an aggregate acting as a unit for stream purposes).
+scope: ecosystem
+capabilities:
+  - Demand signaling
+  - Concept validation participation
+audit.author: Emmanuel A. Otchere
+audit.reviewed_by: Emmanuel A. Otchere
+metadata:
+  seed_record: "true"
+  party_archetype: "market-segment"
+  boundary_note: >
+    Admitted as an Actor in its capacity as a served-party /
+    stage-party reference for consuming catalogs (per issue #9 and
+    CR-VS-09); the external-party aspect, where applicable, is the
+    Stakeholder catalog's concern once that catalog populates.

@@ -1,0 +1,23 @@
+id: actors:actor-employee-mxc2nv
+name: Employee
+type: Actor
+actor_type: human
+version: 1.0.0
+lifecycle_status: active
+description: >
+  The internal served party of Hire to Retire: the individual
+  whose lifecycle the stream manages, and an internal performer of enterprise processes throughout the DEA ecosystem.
+scope: enterprise
+capabilities:
+  - Employment lifecycle participation
+  - Internal process performance
+audit.author: Emmanuel A. Otchere
+audit.reviewed_by: Emmanuel A. Otchere
+metadata:
+  seed_record: "true"
+  party_archetype: "employee"
+  boundary_note: >
+    Admitted as an Actor in its capacity as a served-party /
+    stage-party reference for consuming catalogs (per issue #9 and
+    CR-VS-09); the external-party aspect, where applicable, is the
+    Stakeholder catalog's concern once that catalog populates.

@@ -2,8 +2,8 @@ catalog:
   abbreviation: AC
   counts:
     candidates: 0
-    canonical: 3
-    entities: 3
+    canonical: 9
+    entities: 9
     open_change_requests: 1
     research_files: 0
     retired: 0
@@ -50,6 +50,72 @@ catalog:
     state: canonical
     type: Actor
     version: 1.0.0
+  - candidate_count: 0
+    canonical_count: 1
+    id: actors:actor-customer-dsay5c
+    last_modified: '2026-12-14'
+    lifecycle_status: active
+    path: entities/v1-alpha/customer-dsay5c/actors-actor-customer-dsay5c.yaml
+    research_count: 0
+    retired_count: 0
+    state: canonical
+    type: Actor
+    version: 1.0.0
+  - candidate_count: 0
+    canonical_count: 1
+    id: actors:actor-employee-mxc2nv
+    last_modified: '2026-12-14'
+    lifecycle_status: active
+    path: entities/v1-alpha/employee-mxc2nv/actors-actor-employee-mxc2nv.yaml
+    research_count: 0
+    retired_count: 0
+    state: canonical
+    type: Actor
+    version: 1.0.0
+  - candidate_count: 0
+    canonical_count: 1
+    id: actors:actor-governance-stakeholder-yxf6cd
+    last_modified: '2026-12-14'
+    lifecycle_status: active
+    path: entities/v1-alpha/governance-stakeholder-yxf6cd/actors-actor-governance-stakeholder-yxf6cd.yaml
+    research_count: 0
+    retired_count: 0
+    state: canonical
+    type: Actor
+    version: 1.0.0
+  - candidate_count: 0
+    canonical_count: 1
+    id: actors:actor-internal-asset-custodian-z7xx8v
+    last_modified: '2026-12-14'
+    lifecycle_status: active
+    path: entities/v1-alpha/internal-asset-custodian-z7xx8v/actors-actor-internal-asset-custodian-z7xx8v.yaml
+    research_count: 0
+    retired_count: 0
+    state: canonical
+    type: Actor
+    version: 1.0.0
+  - candidate_count: 0
+    canonical_count: 1
+    id: actors:actor-market-segment-qzpgu2
+    last_modified: '2026-12-14'
+    lifecycle_status: active
+    path: entities/v1-alpha/market-segment-qzpgu2/actors-actor-market-segment-qzpgu2.yaml
+    research_count: 0
+    retired_count: 0
+    state: canonical
+    type: Actor
+    version: 1.0.0
+  - candidate_count: 0
+    canonical_count: 1
+    id: actors:actor-supplier-w3p9p8
+    last_modified: '2026-12-14'
+    lifecycle_status: active
+    path: entities/v1-alpha/supplier-w3p9p8/actors-actor-supplier-w3p9p8.yaml
+    research_count: 0
+    retired_count: 0
+    state: canonical
+    type: Actor
+    version: 1.0.0
   id: dea:catalog-actors
   metamodel_version: ^0.2.1
   name: Actors
@@ -65,5 +131,23 @@ catalog:
   - entity_id: actors:actor-conformance-review-agent-svhhwu
     files: []
     path: entities/v1-alpha/conformance-review-agent-svhhwu/research/
+  - entity_id: actors:actor-customer-dsay5c
+    files: []
+    path: entities/v1-alpha/customer-dsay5c/research/
+  - entity_id: actors:actor-employee-mxc2nv
+    files: []
+    path: entities/v1-alpha/employee-mxc2nv/research/
+  - entity_id: actors:actor-governance-stakeholder-yxf6cd
+    files: []
+    path: entities/v1-alpha/governance-stakeholder-yxf6cd/research/
+  - entity_id: actors:actor-internal-asset-custodian-z7xx8v
+    files: []
+    path: entities/v1-alpha/internal-asset-custodian-z7xx8v/research/
+  - entity_id: actors:actor-market-segment-qzpgu2
+    files: []
+    path: entities/v1-alpha/market-segment-qzpgu2/research/
+  - entity_id: actors:actor-supplier-w3p9p8
+    files: []
+    path: entities/v1-alpha/supplier-w3p9p8/research/
   status: draft
   version: 0.0.0

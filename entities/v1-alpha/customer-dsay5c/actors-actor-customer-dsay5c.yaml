@@ -1,0 +1,24 @@
+id: actors:actor-customer-dsay5c
+name: Customer
+type: Actor
+actor_type: human
+version: 1.0.0
+lifecycle_status: active
+description: >
+  The external party served by customer-facing value
+  streams: places orders, receives goods and services, and is the beneficiary of Order to Cash, Issue to Resolve, Contract to Renewal, and Return to Credit. Admitted as a generic party archetype; the individual-customer form (actor_type human) is the dominant instantiation.
+scope: ecosystem
+capabilities:
+  - Order placement
+  - Service reception
+  - Value-stream stage participation
+audit.author: Emmanuel A. Otchere
+audit.reviewed_by: Emmanuel A. Otchere
+metadata:
+  seed_record: "true"
+  party_archetype: "customer"
+  boundary_note: >
+    Admitted as an Actor in its capacity as a served-party /
+    stage-party reference for consuming catalogs (per issue #9 and
+    CR-VS-09); the external-party aspect, where applicable, is the
+    Stakeholder catalog's concern once that catalog populates.
