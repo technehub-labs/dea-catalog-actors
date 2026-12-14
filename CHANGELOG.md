@@ -6,6 +6,11 @@ repository is governed by change requests (`change-requests/`).
 
 ## [Unreleased]
 
+### docs: performance operations — the two-plane model (`docs/performance-operations.md`)
+
+Operational extension of the relational model: the structural plane (Actor–Role–Skill–Process–Capability–Outcome) and the measurement plane (PerformanceMetric spec, Baseline/PerformanceTarget governance, Measurement runtime, Assessment) joined at a single subject node. Includes the worked instantiation for the ai-agent-through-Role scenario, the Role-as-lens rule under current normative semantics, the five capabilities that already make the semantics operational-grade (versioned spec/execution separation, three-point per-subject governance, `logical_measurement_event` temporal integrity, `responsible_party`, assessment-as-distinct-event), and the five-gap roadmap with the modeling/content/operations layering: Role/Actor as measurable subjects (`dea-metamodel` #224), the measurement-catalog binding (Measurement/Baseline/PerformanceTarget are `catalog_repo: null`), the Skill→Capability typed edge, the empty roles/skills catalogs, and the measurement pipeline. Documents that dashboard-grade falls out of the modeling gaps; operational-grade additionally needs the pipeline layer.
+
+
 ### CR status close: CR-ACT-09
 
 Per the standing landing discipline (CR-ACT-03 §2.4): the carrier closes to `Merged` with landing evidence — merged as PR #13 (`b8592d8`). `CATALOG.yaml` regenerated: `open_change_requests` 1 → 0. The catalog is now metamodel-aligned with the roles/skills sibling set (OpenDEAM v0.3.0 / ADR-0003).
