@@ -1,0 +1,24 @@
+id: actors:actor-internal-asset-custodian-z7xx8v
+name: Internal Asset Custodian
+type: Actor
+actor_type: human
+version: 1.0.0
+lifecycle_status: active
+description: >
+  The internal operator and custodian party of Acquire to Retire:
+  accountable for the stewardship, utilization, and deliberate retirement of enterprise assets.
+scope: enterprise
+capabilities:
+  - Asset stewardship
+  - Asset utilization and retirement
+  - Acquire to Retire operation
+audit.author: Emmanuel A. Otchere
+audit.reviewed_by: Emmanuel A. Otchere
+metadata:
+  seed_record: "true"
+  party_archetype: "internal-asset-custodian"
+  boundary_note: >
+    Admitted as an Actor in its capacity as a served-party /
+    stage-party reference for consuming catalogs (per issue #9 and
+    CR-VS-09); the external-party aspect, where applicable, is the
+    Stakeholder catalog's concern once that catalog populates.

@@ -1,0 +1,23 @@
+id: actors:actor-governance-stakeholder-yxf6cd
+name: Governance Stakeholder
+type: Actor
+actor_type: team
+version: 1.0.0
+lifecycle_status: active
+description: >
+  The oversight party of Plan to Forecast and Record to Report: the
+  governance bodies (audit, board-level control, regulatory oversight functions) whose assurance interests those streams serve.
+scope: enterprise
+capabilities:
+  - Oversight and assurance
+  - Plan to Forecast and Record to Report participation
+audit.author: Emmanuel A. Otchere
+audit.reviewed_by: Emmanuel A. Otchere
+metadata:
+  seed_record: "true"
+  party_archetype: "governance-stakeholder"
+  boundary_note: >
+    Admitted as an Actor in its capacity as a served-party /
+    stage-party reference for consuming catalogs (per issue #9 and
+    CR-VS-09); the external-party aspect, where applicable, is the
+    Stakeholder catalog's concern once that catalog populates.

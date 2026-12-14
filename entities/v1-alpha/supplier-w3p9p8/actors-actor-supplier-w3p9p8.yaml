@@ -1,0 +1,23 @@
+id: actors:actor-supplier-w3p9p8
+name: Supplier
+type: Actor
+actor_type: team
+version: 1.0.0
+lifecycle_status: active
+description: >
+  The external trading-party counterpart that supplies goods and
+  services into Procure to Pay. Admitted as a generic party archetype; the supplier-organization form (actor_type team, a group acting as a unit) is the dominant instantiation.
+scope: ecosystem
+capabilities:
+  - Goods and service supply
+  - Procure to Pay counterpart participation
+audit.author: Emmanuel A. Otchere
+audit.reviewed_by: Emmanuel A. Otchere
+metadata:
+  seed_record: "true"
+  party_archetype: "supplier"
+  boundary_note: >
+    Admitted as an Actor in its capacity as a served-party /
+    stage-party reference for consuming catalogs (per issue #9 and
+    CR-VS-09); the external-party aspect, where applicable, is the
+    Stakeholder catalog's concern once that catalog populates.

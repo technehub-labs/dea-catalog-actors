@@ -6,9 +6,9 @@ repository is governed by change requests (`change-requests/`).
 
 ## [Unreleased]
 
-### docs: Actor relational model (`docs/relations.md`)
+### CR-ACT-08: Generic Party Archetype Admission (Value-Stream Served-Party References)
 
-New documentation of the first-order relations around the Actor: the Mermaid + ASCII relational diagram and sourced edge table connecting this catalog to the Process (`dea:performs`/`performed-by`), Capability (`dea:provides`; Process `realizes` Capability), Skill (`dea:has-skill` — personal, not enterprise), and Role (fulfilled-by, Skill required-by) catalogs, plus the Actor vs Stakeholder boundary and the org-wide cross-catalog id forms. Edges are cited to the OpenDEAM relationship registry, the metamodel entity schemas, and the sibling catalogs' READMEs; a model-version note records the v0.2.1 (this repo) vs v0.3.0 (roles/skills, ADR-0003) pointer-pin difference.
+Second admission tranche, resolving issue #9 (raised from `dea-catalog-value-streams`, whose CR-VS-09 is dependency-gated on it). Six generic party archetypes admitted as canonical seeds: `customer`, `supplier`, `employee`, `internal-asset-custodian`, `market-segment`, `governance-stakeholder` — the served-party (`customer_ref`) and stage-actor (`actor_refs`) references the value-stream catalog has deliberately left unpopulated since CR-VS-03. Boundary resolution recorded in the CR §2: the parties are admitted as Actors in their capacity as served-party/stage-party participants within the streams (the boundary's own rule — the same party can be Actor of one process and Stakeholder of another); the external-party aspect remains the Stakeholders catalog's concern, with `links.stakeholder_ref` reserved for the future cross-link. `actor_type` records the dominant instantiation (human for individual-person parties; team for organization/collective parties). All gates pass on 9 records: IDM-001..007 CONFORMANT, ES/AUT gates CONFORMANT, index shows 9 canonical entities, CST 16/16. Carrier: `change-requests/CR-ACT-08-party-archetype-admission.md`.
 
 ### CR-ACT-07: First Phase-2 Admission (Seed Actor Records, Actor Profile, Early-Exit Drop)
 
