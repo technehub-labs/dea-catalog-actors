@@ -6,6 +6,11 @@ repository is governed by change requests (`change-requests/`).
 
 ## [Unreleased]
 
+### CR status close: CR-ACT-09
+
+Per the standing landing discipline (CR-ACT-03 §2.4): the carrier closes to `Merged` with landing evidence — merged as PR #13 (`b8592d8`). `CATALOG.yaml` regenerated: `open_change_requests` 1 → 0. The catalog is now metamodel-aligned with the roles/skills sibling set (OpenDEAM v0.3.0 / ADR-0003).
+
+
 ### CR-ACT-09: OpenDEAM v0.2.1 → v0.3.0 Pointer Pin (Additive Regeneration, ADR-0003 Alignment)
 
 Closes the pin gap with the roles/skills sibling set documented in `docs/relations.md`. Actor's allocation is stable across v0.2.1 and v0.3.0 (L3 / L3-work-organization / scaffold; verified against both tagged root models, with stability observed through the current v0.9.3), so this is an additive regeneration per the pointer header: `metamodel-pointer.yaml` moves to v0.3.0 with ADR-0003 provenance; `validate-allocation.yml` pins the workflow and `model_ref` to v0.3.0 (roles-catalog shape); `CATALOG.yaml` regenerates with `metamodel_version: ^0.3.0`; the relations doc version note is marked resolved. Carrier: `change-requests/CR-ACT-09-opendeam-v0.3.0-pin.md`.

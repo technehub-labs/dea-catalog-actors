@@ -4,7 +4,7 @@
 |-------|-------|
 | **CR** | CR-ACT-09 |
 | **Title** | OpenDEAM v0.2.1 → v0.3.0 Pointer Pin (Additive Regeneration, ADR-0003 Alignment) |
-| **Status** | Proposed (this PR) |
+| **Status** | Merged (PR #13) |
 | **Layer** | L3 (Actors Catalog) |
 | **Owner** | Emmanuel A. Otchere |
 | **Date** | 2026-10-29 |
