@@ -6,6 +6,11 @@ repository is governed by change requests (`change-requests/`).
 
 ## [Unreleased]
 
+### CR status close: CR-ACT-08
+
+Per the standing landing discipline (CR-ACT-03 §2.4): the carrier closes to `Merged` with landing evidence — merged as PR #11 (`5c5f951`, also closing issue #9; PR #10's relations doc landed as `68933c4` in the same window). `CATALOG.yaml` regenerated: `open_change_requests` 1 → 0. The catalog stands at 9 canonical records; the value-stream CR-VS-09 dependency gate is now satisfied on this side.
+
+
 ### CR-ACT-08: Generic Party Archetype Admission (Value-Stream Served-Party References)
 
 Second admission tranche, resolving issue #9 (raised from `dea-catalog-value-streams`, whose CR-VS-09 is dependency-gated on it). Six generic party archetypes admitted as canonical seeds: `customer`, `supplier`, `employee`, `internal-asset-custodian`, `market-segment`, `governance-stakeholder` — the served-party (`customer_ref`) and stage-actor (`actor_refs`) references the value-stream catalog has deliberately left unpopulated since CR-VS-03. Boundary resolution recorded in the CR §2: the parties are admitted as Actors in their capacity as served-party/stage-party participants within the streams (the boundary's own rule — the same party can be Actor of one process and Stakeholder of another); the external-party aspect remains the Stakeholders catalog's concern, with `links.stakeholder_ref` reserved for the future cross-link. `actor_type` records the dominant instantiation (human for individual-person parties; team for organization/collective parties). All gates pass on 9 records: IDM-001..007 CONFORMANT, ES/AUT gates CONFORMANT, index shows 9 canonical entities, CST 16/16. Carrier: `change-requests/CR-ACT-08-party-archetype-admission.md`.

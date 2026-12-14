@@ -4,7 +4,7 @@
 |-------|-------|
 | **CR** | CR-ACT-08 |
 | **Title** | Generic Party Archetype Admission (Value-Stream Served-Party References) |
-| **Status** | Proposed (this PR) |
+| **Status** | Merged (PR #11) |
 | **Layer** | L3 (Actors Catalog) |
 | **Owner** | Emmanuel A. Otchere |
 | **Date** | 2026-10-29 |
