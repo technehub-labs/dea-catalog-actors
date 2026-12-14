@@ -6,6 +6,10 @@ repository is governed by change requests (`change-requests/`).
 
 ## [Unreleased]
 
+### docs: measurement stack section in `docs/relations.md`
+
+Extends the Actor relational model with performance and metrics: the OpenDEAM measurement stack (`dea:PerformanceMetric` in `dea-catalog-metrics` — a design-time semantic spec and dimension entity; `dea:Measurement` — the runtime execution; `applies-metric` 1:1, `measures-subject` 1:1), the finding that **Actor is not a measurable subject** in the CR-MET-007 16-type list, and the mapping of actor-performance questions to the indirect paths through the first-order relations (process `kpis` via `performs`, capability metrics via `provides`, OU metrics via Role, value-stream metrics via party participation). Direct actor-level measurement is noted as requiring a `dea-metamodel` CR extending the subject list with `dea:Actor` (precedented by CR-MET-007's 7-to-16 extension); proposed upstream.
+
 ### CR status close: CR-ACT-08
 
 Per the standing landing discipline (CR-ACT-03 §2.4): the carrier closes to `Merged` with landing evidence — merged as PR #11 (`5c5f951`, also closing issue #9; PR #10's relations doc landed as `68933c4` in the same window). `CATALOG.yaml` regenerated: `open_change_requests` 1 → 0. The catalog stands at 9 canonical records; the value-stream CR-VS-09 dependency gate is now satisfied on this side.
