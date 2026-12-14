@@ -32,11 +32,11 @@ jobs:
         run: python -m pip install pyyaml
       - name: Validate event and generate allocation pointer
         run: |
-          python scripts/prepare_opendeam_projection.py \\
-            --event-file "$GITHUB_EVENT_PATH" \\
-            --model-file .opendeam/model/opendeam-model.yaml \\
-            --root-checkout .opendeam \\
-            --pointer-file metamodel-pointer.yaml \\
+          python scripts/prepare_opendeam_projection.py \
+            --event-file "$GITHUB_EVENT_PATH" \
+            --model-file .opendeam/model/opendeam-model.yaml \
+            --root-checkout .opendeam \
+            --pointer-file metamodel-pointer.yaml \
             --repository "$GITHUB_REPOSITORY"
       - name: Open catalogue projection pull request
         uses: peter-evans/create-pull-request@v7
