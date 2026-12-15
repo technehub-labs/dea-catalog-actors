@@ -83,6 +83,8 @@ The metamodel registry expresses the Role relationship from the Actor side as `d
 
 The process relationship is `performs`. It identifies participation in execution; it does not by itself assert process ownership, approval authority, accountability, successful completion or outcome achievement.
 
+For the complete first-order relationship neighbourhood, including `provides`, `uses`, `consumes`, canonical Actor–Role fulfilment and measurement eligibility, see [Actor Relational Model](docs/relations.md).
+
 ### Actor, Role and Skill are different
 
 - **Actor** identifies who or what performs work.
@@ -108,6 +110,18 @@ Consider an enterprise architecture governance process.
 5. The process, policy and authority models determine the decisions the Actor may make and the controls that apply.
 
 The example separates responsibility, performer, process participation and competency. It does not imply that the current Employee seed record is already linked to a particular Role or that the catalogue asserts an assignment.
+
+### From an Actor definition to downstream architecture artefacts
+
+An Actor record establishes a reusable performer identity. It does not create an appointment, grant authority or record an execution. The normal modelling sequence is:
+
+1. **Instantiate the performer:** create a governed Actor record with a stable catalogue identifier, performer type, scope and provenance. The record is indexed in `CATALOG.yaml`.
+2. **Connect responsibility:** when an Actor is assigned to a Role, assert canonical `dea:fulfills` from Actor to Role. This relationship is temporal and requires provenance; its inverse view is `dea:fulfilled-by` from Role to Actor. The Role catalogue remains authoritative for the Role definition.
+3. **Connect execution:** when the Actor performs a process, assert `dea:performs` from Actor to the relevant Business Process. A Role assignment does not itself prove that execution occurred.
+4. **Use the identity downstream:** process models, operating procedures, control designs, service arrangements and agentic operating procedures can reference the Actor identifier in their own typed structures and relationship contracts. They should distinguish performer, responsibility, authority and evidence rather than infer one from another.
+5. **Measure where appropriate:** the normative `dea:measures-subject` relationship permits both Actor and Role as measurement subjects. A Measurement identifies its Metric and subject; it does not replace the underlying execution or assignment assertions.
+
+For example, an architecture-review procedure may identify an Enterprise Architect Role as the responsibility context, an Actor as the assigned performer, a Business Process as the work being performed, and a Measurement as evidence of a defined performance characteristic. Each reference and relationship has its own semantics and provenance. The catalogue records supply stable identities; downstream models formalise the actual assignment, execution, control and measurement.
 
 ### Human and system performers
 
@@ -141,7 +155,7 @@ This distinction enables human-led, automated and agentic work to be described u
 
 This repository is the governed catalogue for the OpenDEAM Actor entity. It currently contains **nine canonical Actor records**, indexed in [`CATALOG.yaml`](CATALOG.yaml).
 
-The OpenDEAM allocation currently records the Actor entity lifecycle as `scaffold`, and the catalogue envelope records catalogue status `scaffold` with conformance status `draft`. These are governance and maturity states; they do not mean that the repository is empty. The presence of canonical seed records also does not mean every possible Actor type, industry or relationship has been fully populated.
+The OpenDEAM allocation projection records the Actor lifecycle as `scaffold` and the allocation-side catalogue status as `scaffold`. Separately, `CATALOG.yaml` currently reports catalogue status `draft` and indexes nine canonical records. These fields describe different governance views and should not be collapsed into one status. The records are published as canonical catalogue entries, but the overall catalogue remains in draft conformance status; neither fact implies that every Actor type, industry or relationship has been fully populated.
 
 The catalogue does not, by itself, constitute:
 - an employee master or human-resources system;
