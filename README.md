@@ -83,6 +83,8 @@ The metamodel registry expresses the Role relationship from the Actor side as `d
 
 The process relationship is `performs`. It identifies participation in execution; it does not by itself assert process ownership, approval authority, accountability, successful completion or outcome achievement.
 
+For the complete first-order relationship neighbourhood, including `provides`, `uses`, `consumes`, canonical Actor–Role fulfilment and measurement eligibility, see [Actor Relational Model](docs/relations.md).
+
 ### Actor, Role and Skill are different
 
 - **Actor** identifies who or what performs work.
