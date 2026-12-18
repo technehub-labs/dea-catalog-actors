@@ -42,6 +42,10 @@ SCENARIO = {
 }
 
 # dea-metamodel relationship registry, current normative target/source lists.
+# The measures-subject targets are the CR-MET-007 16-type list; pass --cr-met-025
+# to simulate the proposed CR-MET-025 extension (dea:Actor, dea:Role as
+# measurement subjects; dea-metamodel issue #224) and watch the
+# Measurement->Actor edge flip from ILLEGAL (gap) to LEGAL.
 REGISTRY = {
     "performs": {"sources": {"dea:Actor", "dea:Orchestrator", "dea:OrganizationalUnit", "dea:Role"},
                   "targets": {"dea:Behavior", "dea:BusinessProcess"}},
@@ -95,9 +99,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalogs-root", default="/tmp", type=pathlib.Path,
                     help="directory holding clones: procs/, caps/, mets/, mm/ (dea-metamodel)")
+    ap.add_argument("--cr-met-025", action="store_true",
+                    help="simulate the CR-MET-025 patch (Actor/Role as measurement subjects, 16->18)")
     args = ap.parse_args()
     R = args.catalogs_root
     here = pathlib.Path(__file__).resolve().parent.parent
+    if getattr(args, "cr_met_025", False):
+        REGISTRY["measures-subject"]["targets"] |= {"dea:Actor", "dea:Role"}
+        print("[flag] --cr-met-025: registry snapshot extended to the 18-type subject list")
 
     print("=" * 78)
     print("PERFORMANCE-OPERATIONS END-TO-END DEMO — the ai-agent-through-Role scenario")
