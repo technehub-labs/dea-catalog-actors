@@ -1,177 +1,124 @@
-# Actor Relational Model — First-Order Relations
+# Actor Relational Model
 
-How `dea-catalog-actors` (Actor, `AC`, L3-work-organization) relates to the
-Process, Capability, Skill, and Role catalogs. Sources: the OpenDEAM
-relationship registry (`dea-metamodel/metamodel/dea-metamodel.yaml`), the
-entity schemas (`dea-metamodel/schemas/entities/*.json`), the metamodel
-ontology TTL, and the sibling catalogs' own READMEs. This document models
-the **first-order relations around the Actor** — the edges that touch the
-Actor node directly.
+This guide describes the first-order relationships that touch Actor in the
+normative OpenDEA metamodel. It is aligned to
+`dea-metamodel/metamodel/registry/relationships.yaml` at metamodel 1.0.0 and
+the OpenDEAM v0.9.3 allocation. Canonical relationship direction is
+source-to-target; inverse names are query views, not separate stored edges.
 
-## Diagram
+## Actor's immediate relationship neighbourhood
 
 ```mermaid
-erDiagram
-    ACTOR["Actor (AC) — this repo"] {
-        string id PK "actors:actor-<slug>-<hash6>"
-        string actor_type "human|team|system|ai-agent|hybrid"
-        string scope "individual..ecosystem"
-    }
-    PROCESS["Process — dea-catalog-business-processes"]
-    CAPABILITY["BusinessCapability (CAP) — dea-catalog-business-capabilities"]
-    SKILL["Skill (SKL) — dea-catalog-skills"]
-    ROLE["Role (ROL) — dea-catalog-roles"]
-    OU["OrganizationalUnit (OU) — dea-catalog-organizational-units"]
-    STAKEHOLDER["Stakeholder — dea-catalog-stakeholders"]
+flowchart LR
+    ROLE["Role (ROL)<br/>L3 · people-skills-culture"]
+    ACTOR["Actor (AC)<br/>L3 · work-organization"]
+    PROCESS["Business Process (BP)"]
+    CAP["Business Capability (CAP)"]
+    SERVICE["Business Service / Information System Service"]
+    SKILL["Skill (SKL)"]
 
-    ACTOR ||--o{ PROCESS : "performs (dea:performs)"
-    PROCESS }o--|| ACTOR : "performed-by (inverse)"
-    ACTOR ||--o{ CAPABILITY : "provides (dea:provides)"
-    PROCESS ||--o{ CAPABILITY : "realizes (capabilities_delivered)"
-    CAPABILITY ||--o{ CAPABILITY : "decomposes (parent-to-child)"
-    ACTOR ||--o{ SKILL : "has-skill / possesses (dea:has-skill)"
-    SKILL }o--o{ ROLE : "required-by (SKL to ROL dependency)"
-    ACTOR }o--o{ ROLE : "fulfills (ROL fulfilled-by AC)"
-    ROLE }|--| OU : "fulfilled within (Role is OU-scoped)"
-    OU ||--o{ PROCESS : "runs"
-    OU ||--o{ CAPABILITY : "owns (custodian)"
-    STAKEHOLDER ||--o{ PROCESS : "engaged-in / affected-by (boundary counterpart)"
+    ACTOR -->|"dea:fulfills<br/>realization"| ROLE
+    ACTOR -->|"dea:performs<br/>execution"| PROCESS
+    ACTOR -->|"dea:provides<br/>serving"| CAP
+    ACTOR -->|"dea:provides<br/>serving"| SERVICE
+    ROLE -->|"dea:requires<br/>dependency"| SKILL
+
+    classDef focal fill:#e8f2ff,stroke:#2457a7,color:#142b4d,stroke-width:2px
+    classDef adjacent fill:#f4f6f8,stroke:#68778a,color:#253247
+    class ACTOR focal
+    class ROLE,PROCESS,CAP,SERVICE,SKILL adjacent
 ```
 
-ASCII fallback:
+| Canonical relationship | Direction | Adjacent entity types | Meaning |
+|---|---|---|---|
+| `dea:fulfills` (inverse `dea:fulfilled-by`) | Actor → Role | Role | Records an Actor's fulfilment of a Role. CR-MET-025 establishes it as a temporal, provenance-required realization relationship. |
+| `dea:performs` (inverse `dea:performed-by`) | Actor → execution target | Behavior, Orchestration, Business Function, Business Process | Records the Actor's participation in performing work. It is distinct from Role fulfilment. |
+| `dea:provides` (inverse `dea:provided-by`) | Actor → provided offering | API, Business Capability, Business Service, Information System Service | Records an offering or capability made available by an Actor. |
+| `dea:uses` (inverse `dea:used-by`) | Actor → used offering | API, Tool, Business Service, Digital Identity, Information System Service, Integration Interface, Platform | Records an Actor's use of an offering or resource. |
+| `dea:consumes` (inverse `dea:consumed-by`) | Actor → consumed input | Business Object, Business Service, Data Entity, Event, Information Asset | Records an Actor consuming or processing an input. |
 
-```
-                    +---------------------------------+
-                    |  dea-catalog-actors  (THIS REPO)|
-                    |  Actor (AC) . L3-work-organiz.  |
-                    |  human | team | system |        |
-                    |  ai-agent | hybrid              |
-                    +--------+---------+----------+---+
-       performs  +-----------+         |          +-------------+
-   (dea:performs| inverse:           | provides             | fulfills
-   performed-by)v                    v (dea:provides)       v
-   +-------------------+  realizes  +----------------+  +-----------------+
-   | PROCESSES         |----------->| CAPABILITIES    |  | ROLES (ROL)     |
-   | dea-catalog-      | capabilities| dea-catalog-    |  | dea-catalog-    |
-   | business-processes| _delivered  | business-       |  | roles . L3-     |
-   |                   |             | capabilities    |  | people-skills-  |
-   +--------+----------+             +-------+--------+  | culture         |
-            | decomposes                     | owned    +------+----------+
-   engaged-in/                              |        required-by
-   affected-byv                  +----------v----+  +-----------------+
-   +-------------------+          | ORG UNITS (OU)|  | SKILLS (SKL)    |
-   | STAKEHOLDERS      |          | dea-catalog-  |  | dea-catalog-    |
-   | dea-catalog-      |          | organizational|  | skills . "a    |
-   | stakeholders      |          | -units        |  | capability an   |
-   | (external/affected|          +---------------+  | individual Actor|
-   +-------------------+                             | possesses"      |
-                                                     +--------^--------+
-                                                       has-skill (dea:has-skill)
-                                                              |
-                                                          ACTOR
-```
+The exact allowed endpoints are defined by the normative relationship registry.
+The table is a practical summary, not a replacement for that registry or the
+relationship-instance schema.
 
-## Edges, with sources
+## Actor, Role and Skill are distinct
 
-| Edge | Relationship | Source |
-|---|---|---|
-| Actor → Process | `dea:performs` (source: Actor/OU/Role; inverse `performed-by`) — "carries out the target process or function"; process records carry actors as multi-valued typed references | OpenDEAM relationship registry; `process.json` |
-| Actor → Capability | `dea:provides` — "A SolutionComponent **or Actor** provides a BusinessService or Capability" | relationship registry |
-| Process → Capability | `dea:realizes` — a Process delivers a Capability; concretely the `capabilities_delivered` array on process records | relationship registry; `process.json` |
-| Actor → Skill | `dea:has-skill` — "An Agent possesses an AgentSkill"; the Skill entity is defined as "a capability an individual **Actor** possesses or must develop" — personal, not enterprise | relationship registry; `skill.json`; skills README |
-| Skill → Role | required-by (dependency, 0..N:0..N) — a Role is a defined set of required Skills | skills/roles READMEs (OpenDEAM v0.3.0, ADR-0003) |
-| Actor → Role | fulfilled-by — "a defined set of required Skills and responsibilities that an **Actor fulfills within an Organizational Unit**" | roles README; Role entity definition |
-| Capability → Capability | `dea:decomposes` — parent capability → children | relationship registry |
+- **Actor** identifies who or what performs work.
+- **Role** defines a responsibility-bearing construct and its required Skills.
+- **Skill** represents a competency requirement or competency concept.
 
-## Semantic distinctions this catalog enforces
+The canonical assignment relationship is `dea:fulfills`, directed Actor → Role.
+Its inverse view is `dea:fulfilled-by`, directed Role → Actor. The upstream
+OpenDEAM relationship label `fulfilled by` is accepted as that inverse view;
+it is not a second independent relationship.
 
-- **Actor vs Stakeholder** — the hard boundary: Actor performs processes;
-  Stakeholder is external/affected by them. The same person can be both,
-  in different processes.
-- **Actor vs Capability** — an Actor *provides* capabilities; it is never
-  itself one.
-- **Actor vs Skill** — Skill is personal know-how ("belongs to the person,
-  not the enterprise"), attached to Actors directly and to Roles as
-  requirements. Skill ≠ BusinessCapability by definition (G014).
-- **Actor vs Process** — the primary relation of this catalog: Actors exist
-  as the `performed-by` answer to the process records in
-  `dea-catalog-business-processes`.
+Role-to-Skill requirements use `dea:requires` (Role → Skill), with inverse
+`dea:required-by`. Do not model enterprise Skill possession as Actor →
+Skill using `dea:has-skill`: in the current normative registry,
+`dea:has-skill` is Agent → AgentSkill. A Role's Skill requirements also do not
+prove that an Actor assigned to the Role has demonstrated those competencies.
+Assessment and proficiency claims require their own evidence.
 
-## Performance and metrics (the measurement stack)
+## Assignment is not execution
 
-OpenDEAM separates measurement **specification** from measurement
-**execution**, and neither is an Actor-repo concern — but Actor
-performance is resolved through the first-order relations above. The
-stack:
+A Role may exist before an Actor is assigned. When the assignment is made,
+`dea:fulfills` records the Actor-to-Role relationship with temporal context and
+required provenance. When the Actor performs a process or function,
+`dea:performs` records that execution participation. Neither relationship
+should be inferred from the other.
+
+For example, an Enterprise Architect Role can define architecture
+responsibilities and required Skills. An Actor may fulfil that Role during a
+specified period. The Actor may then perform an architecture-governance
+Business Process. The Role definition, assignment and process execution are
+three distinct model facts.
+
+## Measurement and performance
+
+OpenDEA separates the Metric definition from a Measurement instance:
 
 ```mermaid
-erDiagram
-    METRIC ||--|| MEASUREMENT : "applies-metric (1:1, may pin version)"
-    MEASUREMENT ||--|| SUBJECT : "measures-subject (1:1)"
-    METRIC {
-        string id "dea-catalog-metrics (MTR)"
-        string kind "design-time semantic spec"
-    }
-    MEASUREMENT {
-        string kind "runtime execution / observed result"
-    }
-    SUBJECT {
-        string kind "16 measurable entity types"
-    }
+flowchart LR
+    METRIC["PerformanceMetric (MTR)<br/>design-time definition"]
+    MEASUREMENT["Measurement<br/>runtime observation"]
+    SUBJECT["Measured subject<br/>Actor, Role, Process, Capability, ..."]
+    METRIC -->|"dea:applies-metric"| MEASUREMENT
+    MEASUREMENT -->|"dea:measures-subject"| SUBJECT
 ```
 
-- **`dea:PerformanceMetric`** (`dea-catalog-metrics`, alias `MTR`) — a
-  reusable, design-time semantic specification of what is measurable and
-  the rules for interpreting its value. It is a **dimension entity**
-  (measurement-dimension, ADR-0002 D1): no home layer, referencable from
-  any profile where measurement is in scope.
-- **`dea:Measurement`** (metamodel-only; no catalog) — the runtime
-  execution. Each Measurement `applies-metric` exactly one Metric
-  definition version and `measures-subject` exactly one subject.
+CR-MET-025 adds Actor and Role to the eligible targets of
+`dea:measures-subject`; the subject set now contains 18 entity types. The
+inverse is `dea:measured-by`. Direct Actor-level measures (such as an agent's
+task-completion rate) and Role-level measures (such as fulfilment coverage)
+are therefore permitted, provided the Metric, measurement method, temporal
+context and provenance are properly defined.
 
-**Actor is not a measurable subject** — the `dea:measures-subject` /
-`dea:measured-by` target list (CR-MET-007, 16 entity types) is:
-AIMLModel, ApplicationComponent, AssessmentDimension,
-BusinessCapability, BusinessProcess, BusinessService, Control,
-DataEntity, MaturityModel, OrganizationalUnit, Outcome, Policy, Risk,
-Service, StrategicObjective, ValueStream. Actor, Skill, and Role are
-absent, so actor performance is factored in **indirectly** through the
-first-order relations:
+A Measurement does not prove that an Actor fulfilled a Role or performed a
+process. Those facts remain represented by `dea:fulfills` and
+`dea:performs`, respectively.
 
-| Performance question | Where the measurement lands | Actor's edge |
-|---|---|---|
-| Is this actor's work performing? | Measurements target the **BusinessProcess** (its `kpis` fields) | `performs` |
-| Is what the actor delivers working? | Measurements target the **BusinessCapability** | `provides` |
-| Is the team performing? | Measurements target the **OrganizationalUnit** (a measurable subject) | Role fulfilled within OU |
-| Is the value stream healthy? | Measurements target the **ValueStream** (e.g. Order-to-Cash cycle time) | party participation (CR-ACT-08) |
+## Actor and Stakeholder boundary
 
-Direct actor-level measurement (utilization, task-completion rate for
-an `ai-agent` actor, per-role scorecards) would require extending the
-`dea:measures-subject` subject list with `dea:Actor` (and possibly
-`dea:Role`) — a `dea-metamodel` CR, precedented by CR-MET-007's 7-to-16
-extension. Proposed upstream.
+Actor and Stakeholder are separate concepts. Actor is a performer; Stakeholder
+is an external or affected party whose relationship with enterprise activity
+is engaged or affected. The same real-world person or organisation may be
+represented in both catalogues where the two perspectives apply. The
+Stakeholder relationship to a process must not be misrepresented as an Actor
+relationship.
 
-## Cross-catalog references
+## Cross-catalogue identity and use
 
-Once records begin declaring edges, references use the org-wide id form
-`<namespace>:<level>-<slug>-<hash6>` (see
-`dea-metaframework/docs/id-system.md` §4 for the namespace→repo registry
-binding):
+Use stable identifiers from each catalogue's `CATALOG.yaml` and preserve
+their source and version context. A downstream process, procedure, control,
+service or agentic operating artefact should reference Actor and Role through
+its declared typed fields or relationship contract. Do not infer an assignment,
+authority, process execution or competency assessment from a display name or
+from the presence of an Actor or Role record.
 
-- `processes:process-...` — dea-catalog-business-processes
-- `capabilities:capability-...` — dea-catalog-business-capabilities
-- `skills:...` — dea-catalog-skills
-- `roles:...` — dea-catalog-roles
-- `orgunits:orgunit-...` — dea-catalog-organizational-units
-- `stakeholders:stakeholder-...` — dea-catalog-stakeholders
-- `dea:metric-...` (legacy family, as in `applies-metric` version pins) —
-  dea-catalog-metrics
+## Normative sources
 
-## Model-version note
-
-This repo pins OpenDEAM v0.3.0 (CR-ACT-09; previously v0.2.1), matching
-the Role and Skill catalogs' pin (ADR-0003 wave). Actor is allocated to
-L3-work-organization in both versions; the pin change is additive
-(allocation-stable). The edges above are stated per the v0.3.0
-relationship registry, which is a superset of v0.2.1; the Actor-side
-relations (`performs`, `provides`, `has-skill`) are stable across both.
+- [OpenDEA relationship registry](https://github.com/technehub-labs/dea-metamodel/blob/main/metamodel/registry/relationships.yaml)
+- [Actor schema](https://github.com/technehub-labs/dea-metamodel/blob/main/schemas/entities/actor.json)
+- [Role schema](https://github.com/technehub-labs/dea-metamodel/blob/main/schemas/entities/role.json)
+- [CR-MET-025: Actor–Role fulfilment and measurement subjects](https://github.com/technehub-labs/dea-metamodel/blob/main/change-requests/CR-MET-025.md)
+- [OpenDEAM root model](https://github.com/technehub-labs/dea-architecture-framework/blob/main/model/opendeam-model.yaml)
