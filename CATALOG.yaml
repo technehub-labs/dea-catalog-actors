@@ -77,7 +77,7 @@ catalog:
     id: actors:actor-governance-stakeholder-yxf6cd
     last_modified: '2026-12-14'
     lifecycle_status: active
-    path: entities/v1-alpha/governance-stakeholder-yxf6cd.yaml
+    path: entities/v1-alpha/governance-stakeholder-yxf6cd/actors-actor-governance-stakeholder-yxf6cd.yaml
     research_count: 0
     retired_count: 0
     state: canonical
