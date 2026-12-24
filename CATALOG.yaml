@@ -4,7 +4,7 @@ catalog:
     candidates: 0
     canonical: 9
     entities: 9
-    open_change_requests: 0
+    open_change_requests: 1
     research_files: 0
     retired: 0
   cross_cutting:
@@ -77,7 +77,7 @@ catalog:
     id: actors:actor-governance-stakeholder-yxf6cd
     last_modified: '2026-12-14'
     lifecycle_status: active
-    path: entities/v1-alpha/governance-stakeholder-yxf6cd/actors-actor-governance-stakeholder-yxf6cd.yaml
+    path: entities/v1-alpha/governance-stakeholder-yxf6cd.yaml
     research_count: 0
     retired_count: 0
     state: canonical
@@ -148,6 +148,6 @@ catalog:
     path: entities/v1-alpha/market-segment-qzpgu2/research/
   - entity_id: actors:actor-supplier-w3p9p8
     files: []
-    path: entities/v1-alpha/supplier-w3p9p8/research/
+    path: entities/v1-alpha/supplier-w3p9p8/actors-actor-supplier-w3p9p8.yaml
   status: draft
   version: 0.0.0
