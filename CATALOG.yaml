@@ -13,7 +13,9 @@ catalog:
     contributions_queue: contributions/
     schemas: schemas/
     validators: scripts/
-  description: Performers of enterprise processes — humans, teams, systems, or AI agents.
+  description: 'Performers of enterprise processes — humans, teams, systems, or AI agents.
+
+    '
   entities:
   - candidate_count: 0
     canonical_count: 1
