@@ -13,9 +13,7 @@ catalog:
     contributions_queue: contributions/
     schemas: schemas/
     validators: scripts/
-  description: 'Performers of enterprise processes — humans, teams, systems, or AI agents.
-
-    '
+  description: Performers of enterprise processes — humans, teams, systems, or AI agents.
   entities:
   - candidate_count: 0
     canonical_count: 1
@@ -148,6 +146,6 @@ catalog:
     path: entities/v1-alpha/market-segment-qzpgu2/research/
   - entity_id: actors:actor-supplier-w3p9p8
     files: []
-    path: entities/v1-alpha/supplier-w3p9p8/actors-actor-supplier-w3p9p8.yaml
+    path: entities/v1-alpha/supplier-w3p9p8/research/
   status: draft
   version: 0.0.0
