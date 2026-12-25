@@ -10,7 +10,7 @@
 | **Author** | Emmanuel A. Otchere |
 | **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-12-24 |
-| **Depends on** | CR-MET-026 (Party identity boundaries; Proposed); CR-MET-025 (Actor–Role fulfilment; Implemented); CR-ACT-11 (OpenDEAM v0.9.4 consumer pin; proposed in PR #27) |
+| **Depends on** | CR-MET-026 (Party identity boundaries; Proposed); CR-MET-025 (Actor–Role fulfilment; Implemented); CR-ACT-11 (OpenDEAM v0.9.4 consumer pin; merged in PR #27) |
 | **Companion / consumer dependency** | `dea-catalog-value-streams` CR-VS-09 (Merged, PR #25) |
 | **Scope** | Semantic reconciliation proposal only; no catalogue-record or consumer-reference migration |
 
