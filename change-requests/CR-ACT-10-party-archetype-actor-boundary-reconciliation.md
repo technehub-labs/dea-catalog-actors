@@ -10,7 +10,7 @@
 | **Author** | Emmanuel A. Otchere |
 | **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-12-24 |
-| **Depends on** | CR-MET-026 (Party identity boundaries; Proposed); CR-MET-025 (Actor–Role fulfilment; Implemented); CR-ACT-11 (OpenDEAM v0.9.4 consumer pin; merged in PR #27) |
+| **Depends on** | CR-MET-026 (interim decisions D1-D7 accepted in dea-metamodel PR #233); CR-MET-028 (Party identity anchor contract; Proposed); CR-MET-025 (Actor–Role fulfilment; Implemented); CR-ACT-11 (OpenDEAM v0.9.4 consumer pin; merged in PR #27) |
 | **Companion / consumer dependency** | `dea-catalog-value-streams` CR-VS-09 (Merged, PR #25) |
 | **Scope** | Semantic reconciliation proposal only; no catalogue-record or consumer-reference migration |
 
@@ -28,7 +28,7 @@ That decision conflates distinct semantic questions:
 
 The normative Actor definition is a performer concept. A party does not become an Actor merely because a value stream serves it. A party may also act as an Actor where it actually performs work in a defined context, but that is a separate, evidenced assertion.
 
-CR-MET-026 establishes the current Party identity architecture as a proposal and deliberately defers the identity-anchor implementation. It does not create a canonical `dea:Party` entity or authorize a migration. This CR therefore proposes a governed reconciliation path without anticipating that unresolved decision.
+CR-MET-026 D1-D7 are now accepted as the interim semantic baseline (dea-metamodel PR #233). The identity-anchor implementation remains unresolved and is governed by proposed CR-MET-028. Neither acceptance creates a canonical `dea:Party` entity nor authorizes record migration. This CR continues to define the Actors-side reconciliation path without anticipating unapproved identity or reference contracts.
 
 ## 2. Current repository and consumer evidence
 
@@ -88,7 +88,7 @@ The same real-world person or organization may be represented in more than one s
 ## 4. Normative boundaries to preserve
 
 1. **Actor remains a performer concept.** Actor records identify who or what performs work. Served-party status, customer status, supplier status, stakeholder interest, employment status or market classification does not independently establish performance.
-2. **Party identity remains unresolved at the implementation level.** CR-MET-026 is Proposed. This CR does not introduce `dea:Party`, Person, or a new identity anchor in the Actors catalogue.
+2. **Party identity remains unresolved at the implementation level.** CR-MET-026 D1-D7 are accepted; CR-MET-028 remains Proposed. This CR does not introduce `dea:Party`, Person, or a new identity anchor in the Actors catalogue.
 3. **Stakeholder remains distinct from Actor.** A party may be both in different capacities, but the stakeholder perspective is not itself a performer assertion.
 4. **Ecosystem participation remains distinct from internal Actor agency.** An external party's value exchange does not automatically make it an internal operating Actor.
 5. **Role remains distinct from Actor.** Under implemented CR-MET-025, Actor fulfils Role through temporal, provenance-required `dea:fulfills`. A responsibility description such as Internal Asset Custodian is not proof of an Actor–Role fulfilment assertion.
@@ -113,7 +113,7 @@ This is a compatibility hold, not a finding that all six records are normatively
 
 The following decisions must be approved before data migration:
 
-- the canonical identity anchor and its relationship to Actor, Stakeholder and EcosystemActor, following the CR-MET-026 decision process;
+- the canonical identity anchor and its relationship to Actor, Stakeholder and EcosystemActor, under the CR-MET-028 identity-anchor and capacity-link contract;
 - the typed target contract for a Value Stream's served party, including how the consumer resolves and validates that target;
 - the representation of an external trading party and the distinction between a party's ecosystem participation and its performance of work;
 - the separation of an employee/person subject from a contextual Actor;
@@ -156,7 +156,7 @@ The Actor and Value Streams implementation changes must not be merged independen
 - AC-04 Each of the six archetypes has a proposed disposition and an identified unresolved decision.
 - AC-05 Existing canonical records, IDs, lifecycle states, versions and consumer references remain unchanged.
 - AC-06 No stage-level `actor_refs` are inferred from `customer_ref`.
-- AC-07 CR-MET-026 remains the governing proposed Party identity architecture; this CR does not pre-empt its deferred decisions.
+- AC-07 CR-MET-026's accepted D1-D7 baseline is preserved; implementation and migration remain gated by approval of CR-MET-028 and the served-party reference contract.
 - AC-08 The follow-on implementation is dependency-gated on approved identity and reference contracts and coordinated consumer changes.
 
 ## 8. Decision requested
