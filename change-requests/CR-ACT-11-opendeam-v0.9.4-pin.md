@@ -4,7 +4,7 @@
 |---|---|
 | **CR** | CR-ACT-11 |
 | **Title** | OpenDEAM v0.9.3 → v0.9.4 Consumer Pin Advancement |
-| **Status** | Proposed |
+| **Status** | Merged (PR #27) |
 | **Layer** | L3 (Actors Catalog) |
 | **Owner** | Emmanuel A. Otchere |
 | **Author** | Emmanuel A. Otchere |
